@@ -1,4 +1,4 @@
-name: Build and deploy WAR app to Azure Web App - HiveHubApp
+name: Build and deploy WAR app to Azure Web App - HiveHubLinux
 
 on:
   push:
@@ -44,13 +44,13 @@ jobs:
       - name: Login to Azure
         uses: azure/login@v2
         with:
-          client-id: ${{ secrets.AZUREAPPSERVICE_CLIENTID_9502E8220A834FDC8BD7AF163AB994C9 }}
-          tenant-id: ${{ secrets.AZUREAPPSERVICE_TENANTID_93ED75186C8C4A1086B5C91FD514023A }}
-          subscription-id: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_4703034FD5D949BD83013CA1FBBF7BF9 }}
+          client-id: ${{ secrets.AZUREAPPSERVICE_CLIENTID_52EC2438930B4070B0E91D0F4C04B541 }}
+          tenant-id: ${{ secrets.AZUREAPPSERVICE_TENANTID_0DB63B1630064CB0AE0AA9AFA1D33B2E }}
+          subscription-id: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_10DA1A4F2570424889212CC19365320C }}
 
       - name: Deploy to Azure Web App
         uses: azure/webapps-deploy@v3
         with:
-          app-name: 'HiveHubApp'
+          app-name: 'HiveHubLinux'
           slot-name: 'Production'
           package: 'ROOT.war'
